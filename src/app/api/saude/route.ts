@@ -4,8 +4,6 @@ import { count } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db, schema } from "@/db";
 
-export const dynamic = "force-dynamic";
-
 export async function GET() {
   try {
     const [[s], [c]] = await Promise.all([
