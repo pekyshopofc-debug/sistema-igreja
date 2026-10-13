@@ -91,6 +91,12 @@ complexidade sem retorno.
 | `xlsx` | Importar planilha antiga de membros, se existir; validar o export |
 | `claude-api` | **Só** se decidirmos usar IA para interpretar respostas livres (D3). Hoje não. |
 
+### 3.1.1 Skills instaladas automaticamente
+
+Ao conectar o Neon pela Vercel CLI, foram instaladas em `.claude/skills/` as skills oficiais
+`neon` e `neon-postgres` (fonte: `neondatabase/agent-skills`, travadas em `skills-lock.json`).
+Ficam no repo: cobrem conexão pooled vs direta, branches de banco e migrations.
+
 ### 3.2 Skills do projeto a criar (em `.claude/skills/`)
 
 Estas são as que valem escrever porque codificam regras repetitivas deste projeto:
