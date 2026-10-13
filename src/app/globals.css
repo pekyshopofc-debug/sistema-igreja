@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
-/* Paleta da IEAD GO — fonte: docs/IDENTIDADE-VISUAL.md. Tema escuro é o padrão da marca. */
+/* Paleta da IEAD GO — fonte: docs/IDENTIDADE-VISUAL.md. Tema claro e acolhedor é o padrão. */
 :root {
   --azul-50: #f2f8fd;
   --azul-100: #e3f0fb;
+  --azul-200: #c5dff6;
   --azul-400: #3b8fe0;
   --azul-500: #1080c8;
   --azul-600: #1068c0;
@@ -12,7 +13,7 @@
 
   --grafite-100: #f2f2f2;
   --grafite-300: #bdbdbd;
-  --grafite-500: #8a8a8a;
+  --grafite-500: #5f6b78;
   --grafite-700: #303030;
   --grafite-800: #1a1a1a;
   --grafite-900: #101010;
@@ -23,30 +24,16 @@
   --chama-600: #c82010;
   --chama-800: #900820;
 
-  /* semântica — escuro (padrão) */
-  --fundo: #0b0f16;
-  --superficie: rgba(255, 255, 255, 0.06);
-  --superficie-forte: #161c26;
-  --texto: #f4f6f8;
-  --texto-secundario: #9aa4b2;
-  --primaria: var(--azul-500);
-  --primaria-hover: var(--azul-400);
-  --primaria-texto: #ffffff;
-  --borda: rgba(255, 255, 255, 0.1);
-  --erro: #ff6b57;
-  --acento: var(--chama-400);
-}
-
-:root[data-theme="light"] {
-  --fundo: #ffffff;
-  --superficie: var(--grafite-100);
+  /* semântica — claro (padrão) */
+  --fundo: #f4f8fc;
+  --superficie: #ffffff;
   --superficie-forte: #ffffff;
-  --texto: var(--grafite-900);
-  --texto-secundario: #606060;
+  --texto: #15202b;
+  --texto-secundario: #5f6b78;
   --primaria: var(--azul-600);
   --primaria-hover: var(--azul-700);
   --primaria-texto: #ffffff;
-  --borda: var(--grafite-300);
+  --borda: rgba(16, 104, 192, 0.14);
   --erro: var(--chama-600);
   --acento: var(--chama-500);
 }
@@ -54,6 +41,7 @@
 @theme inline {
   --color-azul-50: var(--azul-50);
   --color-azul-100: var(--azul-100);
+  --color-azul-200: var(--azul-200);
   --color-azul-400: var(--azul-400);
   --color-azul-500: var(--azul-500);
   --color-azul-600: var(--azul-600);
@@ -116,17 +104,17 @@
 
 @keyframes brilho {
   from {
-    opacity: 0.55;
+    opacity: 0.5;
     transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    opacity: 0.9;
-    transform: translate3d(0, -12px, 0) scale(1.06);
+    opacity: 0.85;
+    transform: translate3d(0, -10px, 0) scale(1.06);
   }
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -136,15 +124,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Fundo da marca: grafite profundo com brilho azul e um sopro da chama no topo. */
+/* Fundo da marca: azul bem suave no topo indo para um creme quente embaixo, com brilhos macios. */
 .fundo-marca {
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(60% 45% at 50% -5%, rgba(16, 104, 192, 0.55), transparent 70%),
-    radial-gradient(35% 30% at 85% 10%, rgba(224, 112, 40, 0.22), transparent 70%),
-    radial-gradient(50% 40% at 10% 100%, rgba(8, 80, 160, 0.35), transparent 70%),
-    linear-gradient(180deg, #0d1420 0%, #0b0f16 60%, #0a0c12 100%);
+    radial-gradient(55% 40% at 50% -8%, rgba(59, 143, 224, 0.28), transparent 70%),
+    radial-gradient(30% 25% at 88% 12%, rgba(242, 154, 60, 0.16), transparent 70%),
+    radial-gradient(45% 35% at 8% 95%, rgba(16, 104, 192, 0.12), transparent 70%),
+    linear-gradient(180deg, #eaf3fc 0%, #f4f8fc 55%, #fbf7f2 100%);
 }
 .fundo-marca::before {
   content: "";
@@ -152,55 +140,56 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(16, 104, 192, 0.1) 1px, transparent 1px);
   background-size: 22px 22px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 85%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 80%);
 }
 
 .gradiente-primaria {
-  background-image: linear-gradient(135deg, var(--azul-500) 0%, var(--azul-600) 60%, var(--azul-700) 100%);
+  background-image: linear-gradient(135deg, var(--azul-400) 0%, var(--azul-600) 70%, var(--azul-700) 100%);
 }
 
 .vidro {
-  background: rgba(13, 18, 28, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
 .balao-bot {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.05));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.7);
+  background: #ffffff;
+  border: 1px solid rgba(16, 104, 192, 0.1);
+  box-shadow: 0 10px 28px -18px rgba(8, 80, 160, 0.35);
 }
 
 .balao-eu {
   background-image: linear-gradient(135deg, var(--azul-400) 0%, var(--azul-600) 100%);
-  box-shadow: 0 10px 28px -14px rgba(16, 128, 200, 0.75);
+  box-shadow: 0 12px 28px -14px rgba(16, 104, 192, 0.55);
 }
 
 .botao-opcao {
-  background: rgba(16, 104, 192, 0.1);
-  border: 1px solid rgba(59, 143, 224, 0.45);
-  color: #cfe6ff;
+  background: #ffffff;
+  border: 1.5px solid rgba(16, 104, 192, 0.35);
+  color: var(--azul-700);
+  box-shadow: 0 6px 16px -12px rgba(8, 80, 160, 0.35);
   transition:
     background 0.15s ease,
     border-color 0.15s ease,
     transform 0.1s ease;
 }
 .botao-opcao:hover {
-  background: rgba(16, 128, 200, 0.28);
-  border-color: var(--azul-400);
+  background: var(--azul-100);
+  border-color: var(--azul-500);
 }
 .botao-opcao:active {
   transform: scale(0.97);
 }
 
-/* Disco branco atrás da logo: as letras pretas precisam de fundo claro. */
+/* Disco branco atrás da logo, com brilho azul suave. */
 .disco-logo {
   display: inline-flex;
-  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f3f7fb 70%, #e6eef7 100%);
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #ffffff 60%, #f0f6fc 100%);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 0 36px rgba(16, 128, 200, 0.55),
-    0 18px 40px -16px rgba(0, 0, 0, 0.8);
+    0 0 0 1px rgba(16, 104, 192, 0.1),
+    0 0 40px rgba(59, 143, 224, 0.35),
+    0 18px 36px -18px rgba(8, 80, 160, 0.45);
 }

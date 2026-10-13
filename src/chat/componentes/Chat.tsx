@@ -236,7 +236,7 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
   return (
     <div className="flex flex-1 flex-col">
       {/* progresso */}
-      <div className="h-1 w-full bg-white/5" aria-hidden>
+      <div className="h-1 w-full bg-azul-100" aria-hidden>
         <div
           className="h-1 transition-all duration-700"
           style={{
@@ -271,7 +271,7 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
         {recusou && (
           <div className="flex flex-col gap-3">
             <BolhaBot>Tudo bem, sem problema. Se mudar de ideia, é só voltar aqui.</BolhaBot>
-            <button type="button" onClick={recomecar} className="self-start text-sm font-medium text-azul-400 underline">
+            <button type="button" onClick={recomecar} className="self-start text-sm font-medium text-primaria underline">
               Começar de novo
             </button>
           </div>
@@ -328,7 +328,7 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
               <p className="text-xl font-semibold">Cadastro enviado{nomeCurto ? `, ${nomeCurto}` : ""}!</p>
               <p className="text-texto-secundario">Obrigado. Deus abençoe.</p>
             </div>
-            <button type="button" onClick={recomecar} className="text-sm font-medium text-azul-400 underline">
+            <button type="button" onClick={recomecar} className="text-sm font-medium text-primaria underline">
               Cadastrar outra pessoa
             </button>
           </div>
@@ -391,7 +391,7 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
                     rows={2}
                     placeholder={passo.placeholder}
                     disabled={!podeInteragir}
-                    className="flex-1 resize-none rounded-3xl border border-borda bg-white/5 px-4 py-3 text-base placeholder:text-texto-secundario/60 focus:border-azul-400 focus:outline-none focus:ring-2 focus:ring-azul-500/40"
+                    className="flex-1 resize-none rounded-3xl border border-borda bg-superficie-forte px-4 py-3 text-base placeholder:text-texto-secundario/60 focus:border-azul-400 focus:outline-none focus:ring-2 focus:ring-azul-500/40"
                   />
                 ) : (
                   <input
@@ -410,7 +410,7 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
                     placeholder={passo.placeholder}
                     aria-label={textoPergunta(passo, estado.respostas, ctx)}
                     disabled={!podeInteragir}
-                    className="flex-1 rounded-full border border-borda bg-white/5 px-5 py-3 text-base placeholder:text-texto-secundario/60 focus:border-azul-400 focus:outline-none focus:ring-2 focus:ring-azul-500/40"
+                    className="flex-1 rounded-full border border-borda bg-superficie-forte px-5 py-3 text-base placeholder:text-texto-secundario/60 focus:border-azul-400 focus:outline-none focus:ring-2 focus:ring-azul-500/40"
                   />
                 )}
                 <button
