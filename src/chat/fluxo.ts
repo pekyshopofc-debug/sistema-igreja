@@ -38,7 +38,7 @@ export const fluxo: Passo[] = [
   {
     id: "apelido",
     tipo: "texto",
-    pergunta: (r) => `Prazer, ${primeiroNome(r)}! Como você gosta de ser chamado(a)? Se for pelo nome mesmo, pode pular.`,
+    pergunta: (r) => `A Paz do Senhor, ${primeiroNome(r)}! Como você gosta de ser chamado(a)? Se for pelo nome mesmo, pode pular.`,
     placeholder: "Apelido ou como prefere",
     obrigatorio: false,
   },
