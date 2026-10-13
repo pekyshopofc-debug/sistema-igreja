@@ -63,8 +63,10 @@ migration aplicada e documentada · docs atualizados · commit claro.
 ## Estado do projeto
 
 Em produção: https://sistema-igreja-cyan.vercel.app (projeto Vercel `sistema-igreja`,
-banco Neon `igreja-db`). Deploy por `vercel deploy --prod` (ou push na `main` quando o
-GitHub estiver ligado); o build roda migrate + seed com o `DATABASE_URL` da integração Neon.
+banco Neon `igreja-db`). Repo: https://github.com/pekyshopofc-debug/sistema-igreja (privado),
+conectado à Vercel: **push na `main` = deploy em produção**; branch = preview.
+O build roda migrate + seed com o `DATABASE_URL` da integração Neon.
+Visual: tema escuro da marca é o padrão (ver `src/app/globals.css`).
 **Não rodar o app localmente** (pedido do Carlos); só `typecheck` e `lint` antes do deploy.
 Chat em `/cadastro` funcionando com a lista provisória de campos (sem foto e sem
 ministérios ainda). Painel da secretaria não existe. Aguardando de Carlos: seção 3.1 do CONTRATO.

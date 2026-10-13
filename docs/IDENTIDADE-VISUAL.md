@@ -16,6 +16,11 @@ Igreja Evangélica Assembleia de Deus, Goiás. Três elementos:
 A logo tem gradientes e brilho 3D. **No sistema usamos cores chapadas** derivadas dela.
 A logo entra como imagem; a interface não tenta imitar o efeito metálico.
 
+> **Decisão de 2026-10-13:** o tema **escuro é o padrão** do sistema (Carlos achou o claro
+> "branco demais"). Fundo grafite profundo com brilho azul e um sopro da chama; balões com
+> vidro e gradiente azul. O tema claro continua definido nos tokens (`data-theme="light"`)
+> mas não é usado por enquanto.
+
 ## Paleta do sistema
 
 ### Cores de marca
