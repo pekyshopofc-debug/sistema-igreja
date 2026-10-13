@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
+/* Paleta da IEAD GO — fonte: docs/IDENTIDADE-VISUAL.md */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --azul-50: #f2f8fd;
+  --azul-100: #e3f0fb;
+  --azul-400: #3b8fe0;
+  --azul-500: #1080c8;
+  --azul-600: #1068c0;
+  --azul-700: #0850a0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --grafite-100: #f2f2f2;
+  --grafite-300: #bdbdbd;
+  --grafite-500: #606060;
+  --grafite-700: #303030;
+  --grafite-900: #101010;
+
+  --chama-200: #fbe3d6;
+  --chama-500: #e07028;
+  --chama-600: #c82010;
+  --chama-800: #900820;
+
+  /* semântica — modo claro */
+  --fundo: #ffffff;
+  --superficie: var(--grafite-100);
+  --texto: var(--grafite-900);
+  --texto-secundario: var(--grafite-500);
+  --primaria: var(--azul-600);
+  --primaria-hover: var(--azul-700);
+  --primaria-texto: #ffffff;
+  --borda: var(--grafite-300);
+  --erro: var(--chama-600);
+  --acento: var(--chama-500);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --fundo: var(--grafite-900);
+    --superficie: #1c1c1c;
+    --texto: #f2f2f2;
+    --texto-secundario: #a8a8a8;
+    --primaria: var(--azul-400);
+    --primaria-hover: var(--azul-500);
+    --primaria-texto: var(--grafite-900);
+    --borda: #3a3a3a;
+    --erro: #f0604a;
   }
 }
 
+:root[data-theme="dark"] {
+  --fundo: var(--grafite-900);
+  --superficie: #1c1c1c;
+  --texto: #f2f2f2;
+  --texto-secundario: #a8a8a8;
+  --primaria: var(--azul-400);
+  --primaria-hover: var(--azul-500);
+  --primaria-texto: var(--grafite-900);
+  --borda: #3a3a3a;
+  --erro: #f0604a;
+}
+
+@theme inline {
+  --color-azul-50: var(--azul-50);
+  --color-azul-100: var(--azul-100);
+  --color-azul-400: var(--azul-400);
+  --color-azul-500: var(--azul-500);
+  --color-azul-600: var(--azul-600);
+  --color-azul-700: var(--azul-700);
+  --color-grafite-100: var(--grafite-100);
+  --color-grafite-300: var(--grafite-300);
+  --color-grafite-500: var(--grafite-500);
+  --color-grafite-700: var(--grafite-700);
+  --color-grafite-900: var(--grafite-900);
+  --color-chama-200: var(--chama-200);
+  --color-chama-500: var(--chama-500);
+  --color-chama-600: var(--chama-600);
+  --color-chama-800: var(--chama-800);
+
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-texto: var(--texto);
+  --color-texto-secundario: var(--texto-secundario);
+  --color-primaria: var(--primaria);
+  --color-primaria-hover: var(--primaria-hover);
+  --color-primaria-texto: var(--primaria-texto);
+  --color-borda: var(--borda);
+  --color-erro: var(--erro);
+  --color-acento: var(--acento);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--font-sans);
 }

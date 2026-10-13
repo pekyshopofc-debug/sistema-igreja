@@ -1,0 +1,222 @@
+[
+  {
+    "setor": 1,
+    "nome": "Setor 01",
+    "congregacoes": [
+      "Cel. Cosme II",
+      "Rec. Bosques",
+      "Vila Morais"
+    ]
+  },
+  {
+    "setor": 2,
+    "nome": "Setor 02",
+    "congregacoes": [
+      "Vila Pedroso",
+      "Calixtopolis",
+      "Nova Gloria",
+      "Pedro Ludovico"
+    ]
+  },
+  {
+    "setor": 3,
+    "nome": "Setor 03",
+    "congregacoes": [
+      "Bom Sucesso",
+      "Aracy Amaral",
+      "Caldazinha",
+      "Ilha Bela",
+      "Parque das Flores",
+      "Residencial Paraiso",
+      "Senador Canedo",
+      "Terra Bela"
+    ]
+  },
+  {
+    "setor": 4,
+    "nome": "Setor 04",
+    "congregacoes": [
+      "Belo Horizonte",
+      "Bonfinopolis",
+      "Jardim das Oliveiras",
+      "Jardim do Lago",
+      "Jardim Hebrom",
+      "Morada do Sol",
+      "Setor Castos"
+    ]
+  },
+  {
+    "setor": 5,
+    "nome": "Setor 05",
+    "congregacoes": [
+      "Agua Branca",
+      "Jardim Novo Mundo",
+      "Palmito",
+      "Paulo Estrela"
+    ]
+  },
+  {
+    "setor": 6,
+    "nome": "Setor 06",
+    "congregacoes": [
+      "Jardim Imperial II",
+      "Campestre",
+      "Maria Eduarda",
+      "Palmeiras",
+      "Santa Barbara",
+      "Sol Dourado",
+      "Trindade"
+    ]
+  },
+  {
+    "setor": 7,
+    "nome": "Setor 07",
+    "congregacoes": [
+      "Jardim Helvecia",
+      "Alphaville",
+      "Buena Vista II",
+      "Forte Ville",
+      "Oriente Ville",
+      "Solar Bougainville"
+    ]
+  },
+  {
+    "setor": 8,
+    "nome": "Setor 08",
+    "congregacoes": [
+      "Campos Elisios",
+      "Mansões Paraiso",
+      "Parque Hayala",
+      "Pontal Sul II",
+      "Veiga Jardim",
+      "Vila Oliveira",
+      "Vilage Garavello II"
+    ]
+  },
+  {
+    "setor": 9,
+    "nome": "Setor 09",
+    "congregacoes": [
+      "Jardim Primavera",
+      "Inhumas",
+      "Maurivan Pucci",
+      "Residencial Araguaia",
+      "Residencial Girassois",
+      "Residencial Triunfo",
+      "Setor Sul - Goianira"
+    ]
+  },
+  {
+    "setor": 10,
+    "nome": "Setor 10",
+    "congregacoes": [
+      "Faina",
+      "Goias",
+      "Sanclerlandia"
+    ]
+  },
+  {
+    "setor": 11,
+    "nome": "Setor 11",
+    "congregacoes": [
+      "Itapirapuã",
+      "Matrinchã"
+    ]
+  },
+  {
+    "setor": 12,
+    "nome": "Setor 12",
+    "congregacoes": [
+      "Araguapaz",
+      "Mozarlandia",
+      "Sol Nascente"
+    ]
+  },
+  {
+    "setor": 13,
+    "nome": "Setor 13",
+    "congregacoes": [
+      "Parque Flamboyant",
+      "Alto da Gloria",
+      "Parque São Jorge",
+      "Sitio Santa Luzia"
+    ]
+  },
+  {
+    "setor": 14,
+    "nome": "Setor 14",
+    "congregacoes": [
+      "Jardim Escala",
+      "Dona Iris II",
+      "Jardim Cerrado IV",
+      "Residencial Mendanha",
+      "Vera Cruz I",
+      "Vera Cruz II"
+    ]
+  },
+  {
+    "setor": 15,
+    "nome": "Setor 15",
+    "congregacoes": [
+      "Britania",
+      "Itacaiú"
+    ]
+  },
+  {
+    "setor": 16,
+    "nome": "Setor 16",
+    "congregacoes": [
+      "Caminho do Lago",
+      "Corumbaiba",
+      "Jardim das Esmeraldas",
+      "Jardim Privê",
+      "Recanto das Aguas",
+      "Santa Luzia MG",
+      "Uberlandia",
+      "Vale da Serra"
+    ]
+  },
+  {
+    "setor": 17,
+    "nome": "Setor 17",
+    "congregacoes": [
+      "Abadia de Goiás",
+      "Campos Dourado",
+      "Madre Germana I",
+      "Madre Germanda II"
+    ]
+  },
+  {
+    "setor": 18,
+    "nome": "Setor 18",
+    "congregacoes": [
+      "Jussara",
+      "Aragarças",
+      "Montes Claros",
+      "Nova Jussara",
+      "Novo Brasil"
+    ]
+  },
+  {
+    "setor": 19,
+    "nome": "Setor 19",
+    "congregacoes": [
+      "Conjunto Nova Morada",
+      "Bairro das Industrias",
+      "Morada do Morro",
+      "Nova Goiania",
+      "Santa-Edwirges"
+    ]
+  },
+  {
+    "setor": 20,
+    "nome": "Setor 20",
+    "congregacoes": [
+      "Sede",
+      "Posselândia",
+      "Rio Verde",
+      "Rondonopolis",
+      "Varjão"
+    ]
+  }
+]
