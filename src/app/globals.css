@@ -195,6 +195,12 @@ body {
   transform: scale(0.97);
 }
 
-.brilho-logo {
-  filter: drop-shadow(0 0 28px rgba(16, 128, 200, 0.55)) drop-shadow(0 0 60px rgba(16, 104, 192, 0.3));
+/* Disco branco atrás da logo: as letras pretas precisam de fundo claro. */
+.disco-logo {
+  display: inline-flex;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f3f7fb 70%, #e6eef7 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 36px rgba(16, 128, 200, 0.55),
+    0 18px 40px -16px rgba(0, 0, 0, 0.8);
 }

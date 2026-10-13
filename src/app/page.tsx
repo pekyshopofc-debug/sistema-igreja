@@ -6,8 +6,10 @@ export default function Home() {
     <main className="fundo-marca flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-12 text-center">
       <div className="animate-subir flex flex-col items-center gap-8">
         <div className="relative">
-          <div className="animate-brilho absolute inset-0 -z-10 rounded-full bg-azul-600/40 blur-3xl" aria-hidden />
-          <Image src="/logo.png" alt="IEAD GO" width={168} height={168} priority className="brilho-logo" />
+          <div className="animate-brilho absolute -inset-6 -z-10 rounded-full bg-azul-500/45 blur-3xl" aria-hidden />
+          <div className="disco-logo rounded-full p-4">
+            <Image src="/logo.png" alt="IEAD GO" width={168} height={168} priority />
+          </div>
         </div>
 
         <div className="space-y-3">

@@ -26,8 +26,8 @@ export default async function PaginaCadastro() {
     <div className="fundo-marca flex flex-1 flex-col">
       <header className="vidro sticky top-0 z-10 border-b border-borda">
         <div className="mx-auto flex w-full max-w-xl items-center gap-3 px-4 py-3">
-          <Link href="/" aria-label="Início" className="shrink-0">
-            <Image src="/logo.png" alt="" width={44} height={44} className="brilho-logo" />
+          <Link href="/" aria-label="Início" className="disco-logo shrink-0 rounded-full p-1">
+            <Image src="/logo.png" alt="" width={40} height={40} />
           </Link>
           <div className="leading-tight">
             <p className="text-sm font-semibold">Cadastro de Membros</p>

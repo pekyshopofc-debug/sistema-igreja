@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { salvarCadastro, type ResultadoCadastro } from "@/app/cadastro/actions";
 import { fluxo } from "../fluxo";
@@ -77,15 +78,18 @@ async function buscarCep(cep: string): Promise<Partial<Record<(typeof CHAVES_END
   }
 }
 
+function Avatar() {
+  return (
+    <span aria-hidden className="disco-logo mb-1 hidden h-8 w-8 shrink-0 items-center justify-center rounded-full sm:inline-flex">
+      <Image src="/logo.png" alt="" width={26} height={26} />
+    </span>
+  );
+}
+
 function BolhaBot({ children, animar = true }: { children: React.ReactNode; animar?: boolean }) {
   return (
     <div className={`flex max-w-[88%] items-end gap-2 self-start ${animar ? "animate-subir" : ""}`}>
-      <span
-        aria-hidden
-        className="gradiente-primaria mb-1 hidden h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white shadow sm:flex"
-      >
-        IE
-      </span>
+      <Avatar />
       <div className="balao-bot rounded-3xl rounded-bl-md px-4 py-3 text-[17px] leading-snug">{children}</div>
     </div>
   );
@@ -94,12 +98,7 @@ function BolhaBot({ children, animar = true }: { children: React.ReactNode; anim
 function Digitando() {
   return (
     <div className="animate-subir flex max-w-[88%] items-end gap-2 self-start">
-      <span
-        aria-hidden
-        className="gradiente-primaria mb-1 hidden h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white shadow sm:flex"
-      >
-        IE
-      </span>
+      <Avatar />
       <div className="balao-bot flex items-center gap-1.5 rounded-3xl rounded-bl-md px-4 py-4" aria-label="digitando">
         {[0, 1, 2].map((i) => (
           <span
