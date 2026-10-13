@@ -62,7 +62,9 @@ migration aplicada e documentada · docs atualizados · commit claro.
 
 ## Estado do projeto
 
-Fase 0 (fundação) em andamento: Next.js criado, schema de setores/congregações e seed
-prontos. Deploy é via push na `main` → Vercel (build roda migrate + seed com o
-`DATABASE_URL` da integração Neon). **Não rodar o app localmente** (pedido do Carlos).
-Aguardando de Carlos: respostas da seção 3.1 do CONTRATO.
+Em produção: https://sistema-igreja-cyan.vercel.app (projeto Vercel `sistema-igreja`,
+banco Neon `igreja-db`). Deploy por `vercel deploy --prod` (ou push na `main` quando o
+GitHub estiver ligado); o build roda migrate + seed com o `DATABASE_URL` da integração Neon.
+**Não rodar o app localmente** (pedido do Carlos); só `typecheck` e `lint` antes do deploy.
+Chat em `/cadastro` funcionando com a lista provisória de campos (sem foto e sem
+ministérios ainda). Painel da secretaria não existe. Aguardando de Carlos: seção 3.1 do CONTRATO.
