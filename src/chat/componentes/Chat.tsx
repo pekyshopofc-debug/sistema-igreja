@@ -19,6 +19,7 @@ import { mascaraCep, mascaraData, mascaraMesAno, mascaraTelefone, soDigitos } fr
 
 const CHAVE_STORAGE = "iead-cadastro-v1";
 const CHAVES_ENDERECO = ["logradouro", "bairro", "cidade", "uf"] as const;
+const TEMPO_DIGITANDO = 550;
 
 const ROTULOS: Record<string, string> = {
   nome: "Nome",
@@ -57,7 +58,7 @@ function aplicarMascara(passo: Passo, v: string): string {
 }
 
 function rotuloResposta(passo: Passo, valor: string, respostas: Estado["respostas"], ctx: Contexto): string {
-  if (valor === "") return "(pulei)";
+  if (valor === "") return "Pular";
   if (passo.tipo === "escolha" || passo.tipo === "consentimento") {
     return opcoesDo(passo, respostas, ctx).find((o) => o.valor === valor)?.rotulo ?? valor;
   }
@@ -76,12 +77,49 @@ async function buscarCep(cep: string): Promise<Partial<Record<(typeof CHAVES_END
   }
 }
 
+function BolhaBot({ children, animar = true }: { children: React.ReactNode; animar?: boolean }) {
+  return (
+    <div className={`flex max-w-[88%] items-end gap-2 self-start ${animar ? "animate-subir" : ""}`}>
+      <span
+        aria-hidden
+        className="gradiente-primaria mb-1 hidden h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white shadow sm:flex"
+      >
+        IE
+      </span>
+      <div className="balao-bot rounded-3xl rounded-bl-md px-4 py-3 text-[17px] leading-snug">{children}</div>
+    </div>
+  );
+}
+
+function Digitando() {
+  return (
+    <div className="animate-subir flex max-w-[88%] items-end gap-2 self-start">
+      <span
+        aria-hidden
+        className="gradiente-primaria mb-1 hidden h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white shadow sm:flex"
+      >
+        IE
+      </span>
+      <div className="balao-bot flex items-center gap-1.5 rounded-3xl rounded-bl-md px-4 py-4" aria-label="digitando">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="animate-pulsar h-2 w-2 rounded-full bg-azul-400"
+            style={{ animationDelay: `${i * 0.15}s` }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Chat({ setores }: { setores: SetorOpcao[] }) {
   const ctx: Contexto = { setores };
   const [estado, setEstado] = useState<Estado>(estadoInicial);
   const [valor, setValor] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState(false);
+  const [digitando, setDigitando] = useState(true);
   const [resultado, setResultado] = useState<ResultadoCadastro | null>(null);
   const [enviando, startTransition] = useTransition();
   const fimRef = useRef<HTMLDivElement>(null);
@@ -94,7 +132,6 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
     try {
       salvo = localStorage.getItem(CHAVE_STORAGE);
     } catch {}
-    // Restaura depois da hidratação (fora do corpo síncrono do efeito) para não divergir do servidor.
     queueMicrotask(() => {
       try {
         if (salvo) {
@@ -118,22 +155,32 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
   const recusou = estado.respostas.consentimento === "recusado";
   const { atual, total } = progresso(fluxo, estado);
 
+  // "Digitando…" antes de cada pergunta nova.
+  useEffect(() => {
+    const t = setTimeout(() => setDigitando(false), TEMPO_DIGITANDO);
+    return () => clearTimeout(t);
+  }, [estado.indice]);
+
   useEffect(() => {
     fimRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-    if (passo && passo.tipo !== "escolha" && passo.tipo !== "consentimento") inputRef.current?.focus();
-  }, [estado.indice, erro, resultado, passo]);
+    if (!digitando && passo && passo.tipo !== "escolha" && passo.tipo !== "consentimento") inputRef.current?.focus();
+  }, [estado.indice, erro, resultado, passo, digitando]);
 
-  // Histórico derivado do estado: perguntas já respondidas + pergunta atual.
-  const bolhas: Bolha[] = [];
   const visiveis = passosVisiveis(fluxo, estado.respostas);
-  visiveis.slice(0, Math.min(estado.indice, visiveis.length)).forEach((p) => {
+  const respondidos = visiveis.slice(0, Math.min(estado.indice, visiveis.length));
+  const bolhas: Bolha[] = [];
+  respondidos.forEach((p) => {
     bolhas.push({ chave: `${p.id}-q`, de: "bot", texto: textoPergunta(p, estado.respostas, ctx) });
     bolhas.push({ chave: `${p.id}-r`, de: "eu", texto: rotuloResposta(p, estado.respostas[p.id] ?? "", estado.respostas, ctx) });
   });
-  if (passo && !recusou) bolhas.push({ chave: `${passo.id}-q`, de: "bot", texto: textoPergunta(passo, estado.respostas, ctx) });
+
+  function avancar(novo: Estado) {
+    setDigitando(true);
+    setEstado(novo);
+  }
 
   async function enviarResposta(v: string) {
-    if (!passo || ocupado) return;
+    if (!passo || ocupado || digitando) return;
     const r = responder(fluxo, estado, v);
     if (r.erro) {
       setErro(r.erro);
@@ -145,10 +192,10 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
       setOcupado(true);
       const endereco = await buscarCep(v);
       setOcupado(false);
-      setEstado({ ...r.estado, respostas: { ...r.estado.respostas, ...endereco } });
+      avancar({ ...r.estado, respostas: { ...r.estado.respostas, ...endereco } });
       return;
     }
-    setEstado(r.estado);
+    avancar(r.estado);
   }
 
   function voltarUm() {
@@ -158,7 +205,7 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
     setErro(null);
     setValor("");
     setResultado(null);
-    setEstado({ ...e, respostas });
+    avancar({ ...e, respostas });
   }
 
   function recomecar() {
@@ -168,7 +215,7 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
     setErro(null);
     setValor("");
     setResultado(null);
-    setEstado(estadoInicial);
+    avancar(estadoInicial);
   }
 
   function enviarCadastro() {
@@ -184,49 +231,57 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
   }
 
   const nomeCurto = (estado.respostas.apelido || estado.respostas.nome || "").trim().split(/\s+/)[0];
+  const pct = total ? Math.round((atual / total) * 100) : 0;
+  const podeInteragir = !digitando && !ocupado;
 
   return (
     <div className="flex flex-1 flex-col">
       {/* progresso */}
-      <div className="h-1 w-full bg-grafite-300/60" aria-hidden>
+      <div className="h-1 w-full bg-white/5" aria-hidden>
         <div
-          className={`h-1 transition-all duration-500 ${resultado?.ok ? "bg-acento" : "bg-primaria"}`}
-          style={{ width: `${total ? Math.round((atual / total) * 100) : 0}%` }}
+          className="h-1 transition-all duration-700"
+          style={{
+            width: `${resultado?.ok ? 100 : pct}%`,
+            backgroundImage: resultado?.ok
+              ? "linear-gradient(90deg, #1080c8, #f29a3c)"
+              : "linear-gradient(90deg, #0850a0, #3b8fe0)",
+            boxShadow: "0 0 12px rgba(59,143,224,0.6)",
+          }}
         />
       </div>
 
       {/* conversa */}
-      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-3 px-4 py-5">
-        {bolhas.map((b) => (
-          <div
-            key={b.chave}
-            className={
-              b.de === "bot"
-                ? "max-w-[88%] self-start rounded-2xl rounded-bl-sm bg-superficie px-4 py-3 text-[17px] leading-snug"
-                : "max-w-[88%] self-end rounded-2xl rounded-br-sm bg-primaria px-4 py-3 text-base leading-snug text-primaria-texto"
-            }
-          >
-            {b.texto}
-          </div>
-        ))}
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-3 px-4 pb-6 pt-5">
+        {bolhas.map((b) =>
+          b.de === "bot" ? (
+            <BolhaBot key={b.chave} animar={false}>
+              {b.texto}
+            </BolhaBot>
+          ) : (
+            <div
+              key={b.chave}
+              className="balao-eu max-w-[85%] self-end rounded-3xl rounded-br-md px-4 py-3 text-base leading-snug text-white"
+            >
+              {b.texto}
+            </div>
+          ),
+        )}
+
+        {passo && !recusou && (digitando ? <Digitando /> : <BolhaBot key={passo.id}>{textoPergunta(passo, estado.respostas, ctx)}</BolhaBot>)}
 
         {recusou && (
-          <div className="flex flex-col gap-3 self-start">
-            <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-superficie px-4 py-3 text-[17px] leading-snug">
-              Tudo bem, sem problema. Se mudar de ideia, é só voltar aqui.
-            </div>
-            <button type="button" onClick={recomecar} className="self-start text-sm font-medium text-primaria underline">
+          <div className="flex flex-col gap-3">
+            <BolhaBot>Tudo bem, sem problema. Se mudar de ideia, é só voltar aqui.</BolhaBot>
+            <button type="button" onClick={recomecar} className="self-start text-sm font-medium text-azul-400 underline">
               Começar de novo
             </button>
           </div>
         )}
 
-        {fim && !recusou && !resultado?.ok && (
-          <div className="flex flex-col gap-3">
-            <div className="max-w-[88%] self-start rounded-2xl rounded-bl-sm bg-superficie px-4 py-3 text-[17px] leading-snug">
-              Prontinho{nomeCurto ? `, ${nomeCurto}` : ""}! Dá uma conferida antes de enviar:
-            </div>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-2xl border border-borda px-4 py-3 text-sm">
+        {fim && !recusou && !resultado?.ok && !digitando && (
+          <div className="animate-subir flex flex-col gap-3">
+            <BolhaBot animar={false}>Prontinho{nomeCurto ? `, ${nomeCurto}` : ""}! Dá uma conferida antes de enviar:</BolhaBot>
+            <dl className="balao-bot grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-3xl px-5 py-4 text-sm">
               {visiveis
                 .filter((p) => p.id !== "consentimento" && (estado.respostas[p.id] ?? "") !== "")
                 .map((p) => (
@@ -236,13 +291,17 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
                   </div>
                 ))}
             </dl>
-            {resultado && !resultado.ok && <p className="text-sm text-erro">{resultado.erro}</p>}
+            {resultado && !resultado.ok && (
+              <p className="text-sm text-erro" role="alert">
+                {resultado.erro}
+              </p>
+            )}
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={enviarCadastro}
                 disabled={enviando}
-                className="rounded-full bg-primaria px-6 py-3 font-semibold text-primaria-texto transition hover:bg-primaria-hover disabled:opacity-60"
+                className="gradiente-primaria rounded-full px-7 py-3 font-semibold text-white shadow-[0_14px_30px_-12px_rgba(16,128,200,0.8)] transition hover:scale-[1.02] disabled:opacity-60"
               >
                 {enviando ? "Enviando…" : "Enviar cadastro"}
               </button>
@@ -250,7 +309,7 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
                 type="button"
                 onClick={voltarUm}
                 disabled={enviando}
-                className="rounded-full border border-borda px-6 py-3 font-medium text-texto transition hover:bg-superficie"
+                className="botao-opcao rounded-full px-6 py-3 font-medium"
               >
                 Corrigir algo
               </button>
@@ -259,14 +318,18 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
         )}
 
         {resultado?.ok && (
-          <div className="flex flex-col gap-3">
-            <div className="max-w-[88%] self-start rounded-2xl rounded-bl-sm bg-superficie px-4 py-3 text-[17px] leading-snug">
-              <span className="mr-1 text-acento" aria-hidden>
+          <div className="animate-subir flex flex-col items-center gap-4 py-6 text-center">
+            <div className="relative">
+              <div className="absolute inset-0 -z-10 rounded-full bg-chama-500/40 blur-2xl" aria-hidden />
+              <span className="text-6xl" aria-hidden>
                 🔥
               </span>
-              Cadastro enviado{nomeCurto ? `, ${nomeCurto}` : ""}! Obrigado. Deus abençoe.
             </div>
-            <button type="button" onClick={recomecar} className="self-start text-sm font-medium text-primaria underline">
+            <div className="space-y-1">
+              <p className="text-xl font-semibold">Cadastro enviado{nomeCurto ? `, ${nomeCurto}` : ""}!</p>
+              <p className="text-texto-secundario">Obrigado. Deus abençoe.</p>
+            </div>
+            <button type="button" onClick={recomecar} className="text-sm font-medium text-azul-400 underline">
               Cadastrar outra pessoa
             </button>
           </div>
@@ -277,22 +340,22 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
 
       {/* entrada */}
       {passo && !recusou && !fim && (
-        <div className="sticky bottom-0 border-t border-borda bg-fundo/95 px-4 py-3 backdrop-blur">
+        <div className="vidro sticky bottom-0 border-t border-borda px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
           <div className="mx-auto flex w-full max-w-xl flex-col gap-2">
             {erro && (
-              <p className="text-sm text-erro" role="alert">
+              <p className="animate-subir text-sm text-erro" role="alert">
                 {erro}
               </p>
             )}
 
             {passo.tipo === "escolha" || passo.tipo === "consentimento" ? (
-              <div className="flex flex-wrap gap-2">
+              <div className={`flex flex-wrap gap-2 transition ${podeInteragir ? "opacity-100" : "pointer-events-none opacity-40"}`}>
                 {opcoesDo(passo, estado.respostas, ctx).map((o) => (
                   <button
                     key={o.valor}
                     type="button"
                     onClick={() => enviarResposta(o.valor)}
-                    className="rounded-full border border-primaria bg-fundo px-4 py-2 text-sm font-medium text-primaria transition hover:bg-azul-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-azul-500 dark:hover:bg-grafite-700"
+                    className="botao-opcao rounded-full px-4 py-2.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-azul-400"
                   >
                     {o.rotulo}
                   </button>
@@ -301,7 +364,7 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
                   <button
                     type="button"
                     onClick={() => enviarResposta("")}
-                    className="rounded-full px-4 py-2 text-sm text-texto-secundario underline"
+                    className="rounded-full px-4 py-2.5 text-sm text-texto-secundario underline"
                   >
                     Pular
                   </button>
@@ -328,7 +391,8 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
                     }}
                     rows={2}
                     placeholder={passo.placeholder}
-                    className="flex-1 resize-none rounded-2xl border border-borda bg-fundo px-4 py-3 text-base focus:border-azul-500 focus:outline-none focus:ring-2 focus:ring-azul-500/40"
+                    disabled={!podeInteragir}
+                    className="flex-1 resize-none rounded-3xl border border-borda bg-white/5 px-4 py-3 text-base placeholder:text-texto-secundario/60 focus:border-azul-400 focus:outline-none focus:ring-2 focus:ring-azul-500/40"
                   />
                 ) : (
                   <input
@@ -346,24 +410,32 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
                     autoComplete={passo.tipo === "telefone" ? "tel" : passo.tipo === "email" ? "email" : passo.id === "nome" ? "name" : "off"}
                     placeholder={passo.placeholder}
                     aria-label={textoPergunta(passo, estado.respostas, ctx)}
-                    className="flex-1 rounded-full border border-borda bg-fundo px-4 py-3 text-base focus:border-azul-500 focus:outline-none focus:ring-2 focus:ring-azul-500/40"
+                    disabled={!podeInteragir}
+                    className="flex-1 rounded-full border border-borda bg-white/5 px-5 py-3 text-base placeholder:text-texto-secundario/60 focus:border-azul-400 focus:outline-none focus:ring-2 focus:ring-azul-500/40"
                   />
                 )}
                 <button
                   type="submit"
-                  disabled={ocupado}
-                  className="rounded-full bg-primaria px-5 py-3 font-semibold text-primaria-texto transition hover:bg-primaria-hover disabled:opacity-60"
+                  disabled={!podeInteragir}
+                  aria-label="Enviar"
+                  className="gradiente-primaria flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white shadow-[0_10px_24px_-10px_rgba(16,128,200,0.9)] transition hover:scale-105 disabled:opacity-50"
                 >
-                  {ocupado ? "…" : "OK"}
+                  {ocupado ? (
+                    <span className="animate-pulsar h-2 w-2 rounded-full bg-white" />
+                  ) : (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
                 </button>
               </form>
             )}
 
             <div className="flex items-center justify-between text-xs text-texto-secundario">
               <span>
-                {atual + 1} de {total}
+                {Math.min(atual + 1, total)} de {total}
               </span>
-              <div className="flex gap-3">
+              <div className="flex gap-4">
                 {passo.obrigatorio === false && passo.tipo !== "escolha" && (
                   <button type="button" onClick={() => enviarResposta("")} className="underline">
                     Pular

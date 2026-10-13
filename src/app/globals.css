@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Paleta da IEAD GO — fonte: docs/IDENTIDADE-VISUAL.md */
+/* Paleta da IEAD GO — fonte: docs/IDENTIDADE-VISUAL.md. Tema escuro é o padrão da marca. */
 :root {
   --azul-50: #f2f8fd;
   --azul-100: #e3f0fb;
@@ -8,55 +8,47 @@
   --azul-500: #1080c8;
   --azul-600: #1068c0;
   --azul-700: #0850a0;
+  --azul-900: #0a1f3d;
 
   --grafite-100: #f2f2f2;
   --grafite-300: #bdbdbd;
-  --grafite-500: #606060;
+  --grafite-500: #8a8a8a;
   --grafite-700: #303030;
+  --grafite-800: #1a1a1a;
   --grafite-900: #101010;
 
   --chama-200: #fbe3d6;
+  --chama-400: #f29a3c;
   --chama-500: #e07028;
   --chama-600: #c82010;
   --chama-800: #900820;
 
-  /* semântica — modo claro */
+  /* semântica — escuro (padrão) */
+  --fundo: #0b0f16;
+  --superficie: rgba(255, 255, 255, 0.06);
+  --superficie-forte: #161c26;
+  --texto: #f4f6f8;
+  --texto-secundario: #9aa4b2;
+  --primaria: var(--azul-500);
+  --primaria-hover: var(--azul-400);
+  --primaria-texto: #ffffff;
+  --borda: rgba(255, 255, 255, 0.1);
+  --erro: #ff6b57;
+  --acento: var(--chama-400);
+}
+
+:root[data-theme="light"] {
   --fundo: #ffffff;
   --superficie: var(--grafite-100);
+  --superficie-forte: #ffffff;
   --texto: var(--grafite-900);
-  --texto-secundario: var(--grafite-500);
+  --texto-secundario: #606060;
   --primaria: var(--azul-600);
   --primaria-hover: var(--azul-700);
   --primaria-texto: #ffffff;
   --borda: var(--grafite-300);
   --erro: var(--chama-600);
   --acento: var(--chama-500);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --fundo: var(--grafite-900);
-    --superficie: #1c1c1c;
-    --texto: #f2f2f2;
-    --texto-secundario: #a8a8a8;
-    --primaria: var(--azul-400);
-    --primaria-hover: var(--azul-500);
-    --primaria-texto: var(--grafite-900);
-    --borda: #3a3a3a;
-    --erro: #f0604a;
-  }
-}
-
-:root[data-theme="dark"] {
-  --fundo: var(--grafite-900);
-  --superficie: #1c1c1c;
-  --texto: #f2f2f2;
-  --texto-secundario: #a8a8a8;
-  --primaria: var(--azul-400);
-  --primaria-hover: var(--azul-500);
-  --primaria-texto: var(--grafite-900);
-  --borda: #3a3a3a;
-  --erro: #f0604a;
 }
 
 @theme inline {
@@ -66,18 +58,22 @@
   --color-azul-500: var(--azul-500);
   --color-azul-600: var(--azul-600);
   --color-azul-700: var(--azul-700);
+  --color-azul-900: var(--azul-900);
   --color-grafite-100: var(--grafite-100);
   --color-grafite-300: var(--grafite-300);
   --color-grafite-500: var(--grafite-500);
   --color-grafite-700: var(--grafite-700);
+  --color-grafite-800: var(--grafite-800);
   --color-grafite-900: var(--grafite-900);
   --color-chama-200: var(--chama-200);
+  --color-chama-400: var(--chama-400);
   --color-chama-500: var(--chama-500);
   --color-chama-600: var(--chama-600);
   --color-chama-800: var(--chama-800);
 
   --color-fundo: var(--fundo);
   --color-superficie: var(--superficie);
+  --color-superficie-forte: var(--superficie-forte);
   --color-texto: var(--texto);
   --color-texto-secundario: var(--texto-secundario);
   --color-primaria: var(--primaria);
@@ -88,10 +84,117 @@
   --color-acento: var(--acento);
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --animate-subir: subir 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pulsar: pulsar 1.2s ease-in-out infinite;
+  --animate-brilho: brilho 6s ease-in-out infinite alternate;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulsar {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes brilho {
+  from {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0.9;
+    transform: translate3d(0, -12px, 0) scale(1.06);
+  }
+}
+
+html {
+  color-scheme: dark;
 }
 
 body {
   background: var(--fundo);
   color: var(--texto);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fundo da marca: grafite profundo com brilho azul e um sopro da chama no topo. */
+.fundo-marca {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 45% at 50% -5%, rgba(16, 104, 192, 0.55), transparent 70%),
+    radial-gradient(35% 30% at 85% 10%, rgba(224, 112, 40, 0.22), transparent 70%),
+    radial-gradient(50% 40% at 10% 100%, rgba(8, 80, 160, 0.35), transparent 70%),
+    linear-gradient(180deg, #0d1420 0%, #0b0f16 60%, #0a0c12 100%);
+}
+.fundo-marca::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 85%);
+}
+
+.gradiente-primaria {
+  background-image: linear-gradient(135deg, var(--azul-500) 0%, var(--azul-600) 60%, var(--azul-700) 100%);
+}
+
+.vidro {
+  background: rgba(13, 18, 28, 0.72);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.balao-bot {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.7);
+}
+
+.balao-eu {
+  background-image: linear-gradient(135deg, var(--azul-400) 0%, var(--azul-600) 100%);
+  box-shadow: 0 10px 28px -14px rgba(16, 128, 200, 0.75);
+}
+
+.botao-opcao {
+  background: rgba(16, 104, 192, 0.1);
+  border: 1px solid rgba(59, 143, 224, 0.45);
+  color: #cfe6ff;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
+}
+.botao-opcao:hover {
+  background: rgba(16, 128, 200, 0.28);
+  border-color: var(--azul-400);
+}
+.botao-opcao:active {
+  transform: scale(0.97);
+}
+
+.brilho-logo {
+  filter: drop-shadow(0 0 28px rgba(16, 128, 200, 0.55)) drop-shadow(0 0 60px rgba(16, 104, 192, 0.3));
 }
