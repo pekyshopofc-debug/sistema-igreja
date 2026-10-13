@@ -41,6 +41,9 @@ acento. Laranja nunca em texto. Fonte Inter. Nenhuma cor fora da paleta sem regi
 - Interface, docs e commits em **português do Brasil**.
 - Código em **português sem acento** (`dataNascimento`, tabela `membros`).
 - Commits: Conventional Commits em pt-BR (`feat:`, `fix:`, `docs:`, `chore:`).
+- Autor dos commits: e-mail `255361672+pekyshopofc-debug@users.noreply.github.com` (config
+  local do repo). A Vercel bloqueia deploy (`COMMIT_AUTHOR_REQUIRED`) se o autor não for
+  verificado na conta GitHub `pekyshopofc-debug`.
 - `main` sempre deployável; trabalho em `feat/...` e `fix/...`.
 - Datas em ISO/UTC no banco, exibidas em `America/Sao_Paulo`. Telefone só dígitos com DDI.
 
