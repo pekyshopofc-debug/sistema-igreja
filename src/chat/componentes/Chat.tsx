@@ -33,6 +33,7 @@ const ROTULOS: Record<string, string> = {
   sexo: "Sexo",
   estadoCivil: "Estado civil",
   cep: "CEP",
+  enderecoManual: "Endereço",
   numero: "Número",
   batizado: "Batizado(a)",
   dataBatismo: "Data do batismo",
@@ -66,16 +67,38 @@ function rotuloResposta(passo: Passo, valor: string, respostas: Estado["resposta
   return valor;
 }
 
-async function buscarCep(cep: string): Promise<Partial<Record<(typeof CHAVES_ENDERECO)[number], string>>> {
-  try {
-    const r = await fetch(`https://viacep.com.br/ws/${soDigitos(cep)}/json/`);
-    if (!r.ok) return {};
-    const j = (await r.json()) as { erro?: boolean; logradouro?: string; bairro?: string; localidade?: string; uf?: string };
-    if (j.erro) return {};
-    return { logradouro: j.logradouro ?? "", bairro: j.bairro ?? "", cidade: j.localidade ?? "", uf: j.uf ?? "" };
-  } catch {
-    return {};
+type Endereco = Partial<Record<(typeof CHAVES_ENDERECO)[number], string>>;
+
+async function comTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+}
+
+async function viaCep(cep: string): Promise<Endereco | null> {
+  const r = await comTimeout(fetch(`https://viacep.com.br/ws/${cep}/json/`), 6000);
+  if (!r.ok) return null;
+  const j = (await r.json()) as { erro?: boolean | string; logradouro?: string; bairro?: string; localidade?: string; uf?: string };
+  if (j.erro || !j.localidade) return null;
+  return { logradouro: j.logradouro ?? "", bairro: j.bairro ?? "", cidade: j.localidade, uf: j.uf ?? "" };
+}
+
+async function brasilApi(cep: string): Promise<Endereco | null> {
+  const r = await comTimeout(fetch(`https://brasilapi.com.br/api/cep/v2/${cep}`), 6000);
+  if (!r.ok) return null;
+  const j = (await r.json()) as { street?: string; neighborhood?: string; city?: string; state?: string };
+  if (!j.city) return null;
+  return { logradouro: j.street ?? "", bairro: j.neighborhood ?? "", cidade: j.city, uf: j.state ?? "" };
+}
+
+/** Busca o endereço pelo CEP: ViaCEP primeiro, BrasilAPI como reserva. Vazio se nenhum achar. */
+async function buscarCep(cepMascarado: string): Promise<Endereco> {
+  const cep = soDigitos(cepMascarado);
+  for (const fonte of [viaCep, brasilApi]) {
+    try {
+      const e = await fonte(cep);
+      if (e) return e;
+    } catch {}
   }
+  return {};
 }
 
 function Avatar() {
@@ -289,6 +312,16 @@ export function Chat({ setores }: { setores: SetorOpcao[] }) {
                     <dd className="break-words">{rotuloResposta(p, estado.respostas[p.id] ?? "", estado.respostas, ctx)}</dd>
                   </div>
                 ))}
+              {estado.respostas.cidade && (
+                <div className="contents">
+                  <dt className="text-texto-secundario">Endereço</dt>
+                  <dd className="break-words">
+                    {[estado.respostas.logradouro, estado.respostas.bairro].filter(Boolean).join(", ")}
+                    {estado.respostas.logradouro || estado.respostas.bairro ? " – " : ""}
+                    {estado.respostas.cidade}/{estado.respostas.uf}
+                  </dd>
+                </div>
+              )}
             </dl>
             {resultado && !resultado.ok && (
               <p className="text-sm text-erro" role="alert">

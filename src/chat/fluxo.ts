@@ -112,12 +112,23 @@ export const fluxo: Passo[] = [
     validar: validarCep,
   },
   {
+    id: "enderecoManual",
+    tipo: "texto",
+    pergunta: "Não encontrei esse CEP na base dos Correios. Pode me dizer a rua e o bairro?",
+    placeholder: "Rua, bairro",
+    mostrarSe: (r) => Boolean(r.cep) && !r.cidade,
+    obrigatorio: false,
+  },
+  {
     id: "numero",
     tipo: "texto",
-    pergunta: (r) =>
-      r.logradouro
-        ? `Encontrei: ${r.logradouro}, ${r.bairro} – ${r.cidade}/${r.uf}. Qual o número e complemento?`
-        : "Qual o número e complemento?",
+    pergunta: (r) => {
+      if (r.cidade) {
+        const rua = [r.logradouro, r.bairro].filter(Boolean).join(", ");
+        return `Encontrei: ${rua ? `${rua} – ` : ""}${r.cidade}/${r.uf}. Qual o número e complemento?`;
+      }
+      return "E o número e complemento?";
+    },
     placeholder: "Ex.: 123, apto 4",
     mostrarSe: (r) => Boolean(r.cep),
     obrigatorio: false,
